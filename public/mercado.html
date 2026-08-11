@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mercado P2P — SolarChain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/estilos.css" />
+</head>
+<body>
+  <div id="app-nav" class="navbar"></div>
+  <div class="container">
+    <h1 class="page-title">Mercado de energía</h1>
+    <p class="page-sub">Compra y vende excedente solar entre vecinos · token EGT</p>
+
+    <div class="tabs">
+      <button type="button" class="active" id="tab-comprar">Comprar</button>
+      <button type="button" id="tab-vender">Vender</button>
+    </div>
+
+    <div id="panel-comprar">
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Vendedor</th><th>Dirección</th><th>kWh disp.</th><th>Precio EGT/kWh</th><th>Total máx.</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="tabla-ofertas"></tbody>
+        </table>
+      </div>
+      <div id="resultado-compra" class="card mt-2 hidden">
+        <h3>Evaluación del contrato inteligente</h3>
+        <div id="reglas-compra"></div>
+        <div id="comprobante" class="mt-1"></div>
+      </div>
+    </div>
+
+    <div id="panel-vender" class="hidden">
+      <div class="card">
+        <p>Energía neta disponible: <strong id="energia-disp" class="solar">0</strong> kWh</p>
+        <form id="form-oferta">
+          <div class="form-row">
+            <div class="form-group">
+              <label>kWh a ofertar</label>
+              <input type="number" name="kwh" step="0.01" min="0.01" required id="input-kwh" />
+            </div>
+            <div class="form-group">
+              <label>Precio EGT / kWh</label>
+              <input type="number" name="precio" step="0.01" min="0.01" value="1.2" required />
+            </div>
+          </div>
+          <p id="msg-r1" class="alert alert-warn hidden"></p>
+          <button class="btn" type="submit" id="btn-publicar">Publicar oferta</button>
+        </form>
+      </div>
+      <div class="card mt-2">
+        <h3>Mis ofertas</h3>
+        <table>
+          <thead><tr><th>ID</th><th>Ofertados</th><th>Restantes</th><th>Precio</th><th>Estado</th><th></th></tr></thead>
+          <tbody id="mis-ofertas"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>Comprar energía</h2>
+      <p id="modal-info"></p>
+      <div class="form-group">
+        <label>Cantidad kWh</label>
+        <input type="number" id="modal-kwh" step="0.01" min="0.01" />
+      </div>
+      <div class="flex">
+        <button class="btn" id="modal-ok">Confirmar compra</button>
+        <button class="btn btn-outline" id="modal-cancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/mercado.js"></script>
+</body>
+</html>

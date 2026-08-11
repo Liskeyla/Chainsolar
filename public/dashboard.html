@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — SolarChain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/estilos.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app-nav" class="navbar"></div>
+  <div class="container">
+    <h1 class="page-title">Dashboard energético</h1>
+    <p class="page-sub" id="saludo">Cargando…</p>
+
+    <div class="grid" id="kpis"></div>
+
+    <div class="grid mt-2" style="grid-template-columns: 2fr 1fr;">
+      <div class="card">
+        <h3>Generación vs consumo</h3>
+        <div class="chart-box"><canvas id="chartLinea"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Origen de la energía</h3>
+        <div class="chart-box"><canvas id="chartDona"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card mt-2">
+      <h3>Mis últimas 10 transacciones</h3>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th><th>Hash</th><th>kWh</th><th>EGT</th><th>Estado</th><th>QR</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-txs"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

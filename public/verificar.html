@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verificador público — SolarChain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/estilos.css" />
+</head>
+<body>
+  <div id="app-nav" class="navbar"></div>
+  <div class="container">
+    <h1 class="page-title">Verificador público de transacciones</h1>
+    <p class="page-sub">Acceso sin login · escanea el QR o pega el hash</p>
+
+    <div class="card">
+      <div class="flex">
+        <input id="tx-hash" placeholder="Hash de transacción" style="flex:1;padding:0.6rem;border-radius:8px;border:1px solid #e2e8f0" />
+        <button class="btn" id="btn-verificar">Verificar</button>
+      </div>
+    </div>
+
+    <div id="resultado" class="card mt-2 hidden">
+      <div id="sello"></div>
+      <div id="detalle"></div>
+      <div id="qr-box" class="mt-1"></div>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/verificar.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SolarChain — Acceso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/estilos.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1><span style="color:#16a34a">☀</span> SolarChain</h1>
+      <p class="tagline">Microred de energía entre vecinos — blockchain propia</p>
+
+      <div class="tabs">
+        <button type="button" class="active" id="tab-login">Iniciar sesión</button>
+        <button type="button" id="tab-registro">Registrarse</button>
+      </div>
+
+      <div id="alert" class="hidden"></div>
+
+      <form id="form-login">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" value="casa1@solarchain.ec" required />
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" name="password" value="Demo123*" required />
+        </div>
+        <button class="btn" type="submit" style="width:100%">Entrar</button>
+        <p style="font-size:0.8rem;color:#64748b;margin-top:1rem">
+          Demo: admin@solarchain.ec / Admin123* · casa1…casa6 / Demo123*
+        </p>
+      </form>
+
+      <form id="form-registro" class="hidden">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input name="nombre" required />
+        </div>
+        <div class="form-group">
+          <label>Dirección del hogar</label>
+          <input name="direccion_hogar" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" name="password" minlength="6" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Rol</label>
+            <select name="rol" id="reg-rol">
+              <option value="consumidor">Consumidor</option>
+              <option value="productor">Productor</option>
+              <option value="prosumidor">Prosumidor</option>
+            </select>
+          </div>
+          <div class="form-group" id="grp-kwp">
+            <label>Capacidad panel (kWp)</label>
+            <input type="number" name="capacidad_kwp" step="0.1" min="0" value="3" />
+          </div>
+        </div>
+        <button class="btn" type="submit" style="width:100%">Crear cuenta + wallet</button>
+      </form>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

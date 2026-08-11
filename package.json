@@ -1,0 +1,29 @@
+{
+  "name": "solarchain",
+  "version": "1.0.0",
+  "description": "SolarChain — Microred de Energía entre Vecinos (blockchain P2P propia)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "node1": "cross-env NODE_ID=nodo1 PORT=3001 DB_PATH=./data/solarchain-nodo1.db node src/server.js",
+    "node2": "cross-env NODE_ID=nodo2 PORT=3002 DB_PATH=./data/solarchain-nodo2.db node src/server.js",
+    "node3": "cross-env NODE_ID=nodo3 PORT=3003 DB_PATH=./data/solarchain-nodo3.db node src/server.js",
+    "start-all": "concurrently -n N1,N2,N3 -c green,yellow,cyan \"npm run node1\" \"npm run node2\" \"npm run node3\"",
+    "seed": "node src/db/seed.js",
+    "seed:all": "cross-env SEED_ALL=1 node src/db/seed.js"
+  },
+  "keywords": ["blockchain", "energia", "p2p", "solar"],
+  "author": "SolarChain",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.7.0",
+    "concurrently": "^9.1.0",
+    "cors": "^2.8.5",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "qrcode": "^1.5.4"
+  }
+}

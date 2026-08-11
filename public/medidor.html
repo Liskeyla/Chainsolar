@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medidor IoT — SolarChain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/estilos.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app-nav" class="navbar"></div>
+  <div class="container">
+    <h1 class="page-title">Medidor IoT simulado</h1>
+    <p class="page-sub">Curvas solares realistas · tiempo simulado +30 min por tick</p>
+
+    <div class="card">
+      <div class="flex">
+        <span id="estado-medidor" class="badge-rol">—</span>
+        <span id="hora-sim">Hora sim: —</span>
+        <button class="btn" id="btn-iniciar">Iniciar</button>
+        <button class="btn btn-secondary" id="btn-pausar">Pausar</button>
+        <button class="btn btn-amber" id="btn-manual">Generar lectura manual</button>
+      </div>
+      <div id="medidores-info" class="mt-1" style="font-size:0.85rem;color:#64748b"></div>
+    </div>
+
+    <div class="card mt-2">
+      <h3>Lecturas en tiempo real</h3>
+      <div class="chart-box"><canvas id="chartMedidor"></canvas></div>
+    </div>
+
+    <div class="card mt-2">
+      <table>
+        <thead>
+          <tr><th>Hora sim</th><th>Generado</th><th>Consumido</th><th>Excedente</th><th>Hash</th><th>TX</th></tr>
+        </thead>
+        <tbody id="tabla-lecturas"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/medidor.js"></script>
+</body>
+</html>

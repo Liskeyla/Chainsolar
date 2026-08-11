@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Explorador — SolarChain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/estilos.css" />
+</head>
+<body>
+  <div id="app-nav" class="navbar"></div>
+  <div class="container">
+    <h1 class="page-title">Explorador de bloques</h1>
+    <p class="page-sub">Cadena visual · Merkle · Proof of Work</p>
+
+    <div class="flex">
+      <input id="buscar" placeholder="Hash bloque / TX / wallet…" style="flex:1;padding:0.6rem;border-radius:8px;border:1px solid #e2e8f0" />
+      <button class="btn" id="btn-buscar">Buscar</button>
+      <button class="btn btn-amber" id="btn-validar">VALIDAR INTEGRIDAD DE LA CADENA</button>
+    </div>
+
+    <div id="resultado-validar" class="card mt-1 hidden"></div>
+    <div id="resultado-buscar" class="card mt-1 hidden"></div>
+
+    <div class="chain-scroll" id="cadena-visual"></div>
+
+    <div id="detalle-bloque" class="card mt-2 hidden">
+      <h3>Detalle del bloque</h3>
+      <div id="detalle-contenido"></div>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/explorador.js"></script>
+</body>
+</html>

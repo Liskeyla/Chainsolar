@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — SolarChain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/estilos.css" />
+</head>
+<body>
+  <div id="app-nav" class="navbar"></div>
+  <div class="container">
+    <h1 class="page-title">Administración de la red</h1>
+    <p class="page-sub">Usuarios · parámetros · nodos · laboratorio de integridad</p>
+
+    <div class="grid" id="indicadores"></div>
+
+    <div class="card mt-2">
+      <h3>Estado de los nodos</h3>
+      <div id="nodos" class="grid"></div>
+      <button class="btn btn-secondary mt-1" id="btn-sync">Sincronizar red</button>
+    </div>
+
+    <div class="card mt-2">
+      <h3>Parámetros del contrato</h3>
+      <form id="form-params" class="form-row">
+        <div class="form-group"><label>PRECIO_MIN</label><input name="precio_min" type="number" step="0.01" /></div>
+        <div class="form-group"><label>PRECIO_MAX</label><input name="precio_max" type="number" step="0.01" /></div>
+        <div class="form-group"><label>TOKENS_POR_KWH</label><input name="tokens_por_kwh" type="number" step="0.01" /></div>
+        <div class="form-group"><label>Dificultad PoW</label><input name="dificultad" type="number" min="1" max="5" /></div>
+        <div class="form-group"><label>Intervalo bloque (ms)</label><input name="intervalo_bloque" type="number" /></div>
+        <div class="form-group"><label>Máx TX / bloque</label><input name="max_tx_por_bloque" type="number" /></div>
+      </form>
+      <button class="btn" id="btn-params">Guardar parámetros</button>
+    </div>
+
+    <div class="card mt-2">
+      <h3>Usuarios</h3>
+      <table>
+        <thead><tr><th>ID</th><th>Nombre</th><th>Email</th><th>Rol</th><th>Activo</th><th></th></tr></thead>
+        <tbody id="usuarios"></tbody>
+      </table>
+    </div>
+
+    <div class="lab-section">
+      <h2 style="margin-top:0;color:#dc2626">Laboratorio de Integridad</h2>
+      <p>Simula un atacante con acceso a la base de datos. Los cambios NO recalculan el hash del bloque.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Bloque</label>
+          <select id="lab-bloque"></select>
+        </div>
+        <div class="form-group">
+          <label>Transacción</label>
+          <select id="lab-tx"></select>
+        </div>
+        <div class="form-group">
+          <label>Campo</label>
+          <select id="lab-campo"><option value="kwh">kwh</option><option value="tokens">tokens</option></select>
+        </div>
+        <div class="form-group">
+          <label>Nuevo valor</label>
+          <input type="number" id="lab-valor" step="0.01" value="999" />
+        </div>
+      </div>
+
+      <div class="flex">
+        <button class="btn btn-danger" id="btn-alterar-tx">Alterar transacción</button>
+        <button class="btn btn-danger" id="btn-alterar-prev">Alterar hash previo</button>
+        <button class="btn btn-secondary" id="btn-respaldar">Crear respaldo</button>
+        <button class="btn" id="btn-restaurar">Restaurar cadena original</button>
+      </div>
+
+      <div id="lab-resultado" class="mt-2"></div>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
