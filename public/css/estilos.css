@@ -327,3 +327,19 @@ th { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: 
   background: #fff7ed;
   margin-top: 2rem;
 }
+
+#demo-banner {
+  background: linear-gradient(90deg, #0f172a, #166534);
+  color: #f8fafc;
+  text-align: center;
+  padding: 0.55rem 1rem;
+  font-size: 0.82rem;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+#demo-banner code {
+  background: rgba(255,255,255,0.12);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}

@@ -24,6 +24,23 @@ npm run start-all
 
 Abrir: [http://localhost:3001](http://localhost:3001)
 
+## Despliegue en Vercel (solo frontend)
+
+El backend (Express + SQLite + nodos) **no corre en Vercel**. El sitio público muestra la UI en **modo demostración** con datos simulados (`public/js/mock-api.js`).
+
+1. Entra a [vercel.com](https://vercel.com) → **Add New Project** → importa `Liskeyla/Chainsolar`.
+2. Configuración:
+   - **Framework Preset:** Other
+   - **Root Directory:** `.` (raíz del repo)
+   - **Build Command:** dejar vacío (usa `vercel.json`)
+   - **Output Directory:** `public`
+3. Deploy. La URL `*.vercel.app` activa el mock automáticamente.
+4. Prueba con `casa1@solarchain.ec` / `Demo123*` o `admin@solarchain.ec` / `Admin123*`.
+
+Para forzar demo en local: abre `http://localhost:3001/index.html?demo=1` (con el backend apagado no aplica; el mock solo intercepta si no hay API o si estás en Vercel / `sc_demo=1`).
+
+> **Nota:** la blockchain real, el minado PoW y los 3 nodos siguen siendo locales: `npm run seed && npm run start-all`.
+
 | Script | Descripción |
 |--------|-------------|
 | `npm run node1` | Nodo 1 · puerto 3001 · `solarchain-nodo1.db` |

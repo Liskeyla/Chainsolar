@@ -1,5 +1,5 @@
 /**
- * Cliente API SolarChain — fetch + JWT + utilidades UI.
+ * Cliente API SolarChain — fetch + JWT + modo demo (Vercel).
  */
 const API = {
   base: '',
@@ -27,7 +27,27 @@ const API = {
     location.href = '/index.html';
   },
 
+  isDemo() {
+    return typeof SolarChainMock !== 'undefined' && SolarChainMock.enabled();
+  },
+
   async request(path, options = {}) {
+    const method = (options.method || 'GET').toUpperCase();
+    let body = null;
+    if (options.body) {
+      try {
+        body = typeof options.body === 'string' ? JSON.parse(options.body) : options.body;
+      } catch {
+        body = {};
+      }
+    }
+
+    if (this.isDemo()) {
+      SolarChainMock.showBanner();
+      await new Promise((r) => setTimeout(r, 80));
+      return SolarChainMock.handle(path, method, body || {});
+    }
+
     const headers = { ...(options.headers || {}) };
     if (!(options.body instanceof FormData)) {
       headers['Content-Type'] = 'application/json';
@@ -56,13 +76,13 @@ const API = {
     return this.request(path);
   },
   post(path, body) {
-    return this.request(path, { method: 'POST', body: JSON.stringify(body) });
+    return this.request(path, { method: 'POST', body: JSON.stringify(body || {}) });
   },
   put(path, body) {
-    return this.request(path, { method: 'PUT', body: JSON.stringify(body) });
+    return this.request(path, { method: 'PUT', body: JSON.stringify(body || {}) });
   },
   patch(path, body) {
-    return this.request(path, { method: 'PATCH', body: JSON.stringify(body) });
+    return this.request(path, { method: 'PATCH', body: JSON.stringify(body || {}) });
   },
 };
 
@@ -120,8 +140,9 @@ function renderNav(active) {
       ${u ? `<span class="badge-rol">${u.rol}</span><span>${u.nombre}</span><button class="btn btn-outline" style="padding:0.25rem 0.6rem;color:#fff;border-color:#475569" onclick="API.logout()">Salir</button>` : ''}
     </div>
   `;
+  if (API.isDemo()) SolarChainMock.showBanner();
   actualizarEstadoCadena();
-  setInterval(actualizarEstadoCadena, 3000);
+  setInterval(actualizarEstadoCadena, 5000);
 }
 
 async function actualizarEstadoCadena() {
@@ -158,10 +179,10 @@ function descargarQr(dataUrl, nombre = 'qr-solarchain.png') {
   const a = document.createElement('a');
   a.href = dataUrl;
   a.download = nombre;
+  a.target = '_blank';
   a.click();
 }
 
-// Exponer global
 window.API = API;
 window.requireAuth = requireAuth;
 window.truncHash = truncHash;
